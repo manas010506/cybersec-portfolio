@@ -1,8 +1,8 @@
-Both done. Questions before notes — and these two are conceptual, so it's the reasoning I want, not definitions.
+# Detection Frameworks — Pyramid of Pain & MITRE ATT&CK
 
 **Pyramid of Pain**
 
---
+---
 
 1. Name the six levels, bottom to top.
 a. Hash Values
@@ -12,7 +12,7 @@ d. Network Artifacts
 e. Tools
 f. Tactics, Techniques and Procedures
 
---
+---
 
 2. Why is detecting on a file hash nearly worthless, and what specifically does detecting on TTPs cost an attacker?
 
@@ -22,7 +22,7 @@ Hash-based detection is therefore useful for **known, unchanged malware**, but i
 
 TTP-based detection focuses on **how an attacker operates** rather than the exact file. It can detect behaviors such as suspicious PowerShell execution, credential dumping, or unusual remote access. This increases the cost for the attacker because changing the malware is easy, but changing the underlying technique or attack workflow may require significant changes to their tools, infrastructure, or objectives.
 
---
+---
 
 3. You're writing a CloudTrail detection. Where on the pyramid does "alert on this specific IP address" sit, and how would you move that detection higher?
 
@@ -32,11 +32,11 @@ To move the detection higher, I would detect **behavior or TTPs** instead of a s
 
 This is harder for an attacker to evade because changing the IP alone would not necessarily bypass the behavioral detection.
 
---
+---
 
 **MITRE**
 
---
+---
 
 4. Tactic vs technique vs procedure — what's the difference, and why does the distinction matter when you're writing a detection?
 
@@ -50,7 +50,7 @@ The distinction matters when writing detections because the level determines how
 
 **In practice, technique-level detection is often the useful middle ground:** specific enough to detect meaningful behavior but broad enough to remain effective when attackers change their implementation.
 
---
+---
 
 5. Your Splunk investigation had account creation → WMIC remote execution → encoded PowerShell. Map those to tactics, and name the technique IDs you can recall.
 
@@ -60,7 +60,7 @@ Encoded PowerShell → Execution — T1059.001, PowerShell, with T1027 Obfuscate
 
 6. What does ATT&CK give a SOC that a list of IOCs doesn't?
 
---
+---
 
 MITRE ATT&CK gives a SOC behavioral context and a framework for detection, while a list of IOCs mainly gives specific things to block or search for.
 
@@ -72,4 +72,4 @@ Why it matters
 
 An IOC can become useless when the attacker changes their IP, domain, or file hash. An ATT&CK technique describes the underlying behavior, so a SOC can build detections that identify different implementations of the same attack method.
 
---
+---

@@ -239,20 +239,18 @@ Follow-up: “If the developer says, ‘We already escape quotes and have a WAF,
 
 ---
 
-## 10. Labs Completed
-
-| # | Lab | Level | Notes |
-|---|---|---|---|
-| 1 | SQL injection in WHERE clause allowing retrieval of hidden data | Apprentice | |
-| 2 | SQL injection allowing login bypass | Apprentice | |
-| 3 | Querying the database type and version on Oracle | Practitioner | |
-| 4 | Querying the database type and version on MySQL and Microsoft | Practitioner | |
-| 5 | Listing the database contents on non-Oracle databases | Practitioner | |
-| 6 | UNION attack, determining the number of columns | Practitioner | |
-| 7 | UNION attack, finding a column containing text | Practitioner | |
-| 8 | UNION attack, retrieving data from other tables | Practitioner | |
-| 9 | UNION attack, retrieving multiple values in a single column | Practitioner | |
-| 10 | Blind SQL injection with conditional responses | Practitioner | |
+| # | Lab | Level |
+|---|---|---|
+| 1 | SQL injection vulnerability in WHERE clause allowing retrieval of hidden data | Apprentice |
+| 2 | SQL injection vulnerability allowing login bypass | Apprentice |
+| 3 | SQL injection attack, querying the database type and version on Oracle | Practitioner |
+| 4 | SQL injection attack, querying the database type and version on MySQL and Microsoft | Practitioner |
+| 5 | SQL injection attack, listing the database contents on non-Oracle databases | Practitioner |
+| 6 | SQL injection UNION attack, determining the number of columns returned by the query | Practitioner |
+| 7 | SQL injection UNION attack, finding a column containing text | Practitioner |
+| 8 | SQL injection UNION attack, retrieving data from other tables | Practitioner |
+| 9 | SQL injection UNION attack, retrieving multiple values in a single column | Practitioner |
+| 10 | Blind SQL injection with conditional responses | Practitioner |
 
 **Remaining:** visible error-based · blind with conditional errors · blind with
 time delays · blind with time delays and information retrieval · filter bypass

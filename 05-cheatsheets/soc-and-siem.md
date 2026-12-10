@@ -1,4 +1,6 @@
-1. SOC tiers — who does what, and that false positives feed back into rule tuning
+# SOC & SIEM Fundamentals
+
+## 1. SOC Tiers
 
 Tier 1 — Alert Triage
 Monitors incoming alerts.
