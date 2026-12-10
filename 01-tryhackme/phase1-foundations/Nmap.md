@@ -3,10 +3,6 @@
 > **Platform:** TryHackMe · **Phase:** 1 (Foundations) · **Difficulty:** Easy–Med
 > **Date completed:** 2026-07-15 · **Time spent:** ~2h
 > **Status:** ✅ Complete
->
-> *This is a worked EXAMPLE showing the depth to aim for. Compare it to your
-> original Nmap notes — same facts, but with the "why" and "follow-up" layers
-> that interviews actually test. Use this as the bar for Phase 2 onward.*
 
 ---
 

@@ -74,7 +74,7 @@ for a worked example of the depth I aim for.
 
 **Operating Systems:** Linux (CLI, permissions, processes, SSH), Windows
 **Networking:** TCP/IP, OSI, Nmap, Wireshark/TShark, host discovery
-**SOC / Blue Team:** MITRE ATT&CK, Windows Event Logs, Splunk, SIEM fundamentals, log analysis *(in progress: Sigma)**
+**SOC / Blue Team:** MITRE ATT&CK, Windows Event Logs, Splunk, SIEM fundamentals, Sigma detection rules, log analysis
 **Web Security:** Burp Suite, OWASP Top 10, SQL injection *(in progress: XSS, SSRF, auth flaws)*
 **Cloud:** AWS fundamentals *(in progress: IAM, S3, CloudTrail)*
 **Languages:** Python (scripting & automation)
