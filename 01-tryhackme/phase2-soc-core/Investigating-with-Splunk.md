@@ -161,7 +161,10 @@ Investigated a multi-stage intrusion in Splunk by analyzing Windows logs, pivoti
 
 ---
 
-## TODO after MITRE
-Account creation → Persistence — T1136, Create Account
-WMIC remote execution → Execution / Lateral Movement — T1047, Windows Management Instrumentation
-Encoded PowerShell → Execution — T1059.001, PowerShell, with T1027 Obfuscated Files or Information
+## 10. MITRE ATT&CK Mapping
+
+| Stage in the attack chain | Tactic | Technique |
+|---|---|---|
+| Account `A1berto` created | Persistence | T1136 — Create Account |
+| WMIC used for remote execution | Execution / Lateral Movement | T1047 — Windows Management Instrumentation |
+| Encoded PowerShell payload | Execution / Defense Evasion | T1059.001 — PowerShell · T1027 — Obfuscated Files or Information |
