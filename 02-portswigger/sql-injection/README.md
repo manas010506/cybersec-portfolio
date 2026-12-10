@@ -238,6 +238,8 @@ Follow-up: “If the developer says, ‘We already escape quotes and have a WAF,
 
 ---
 
+## 10. Labs Completed
+
 | # | Lab | Level |
 |---|---|---|
 | 1 | SQL injection vulnerability in WHERE clause allowing retrieval of hidden data | Apprentice |
