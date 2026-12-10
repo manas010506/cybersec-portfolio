@@ -6,18 +6,14 @@
 ---
 
 ## 1. What SQL Injection Actually Is
-<!-- PROMPT: Explain it to a non-technical hiring manager in 3-4 sentences.
-Do not use the words "sanitise", "malicious input", or "hacker". The clearest
-version usually explains that the application mixes DATA and CODE in the same
-string, and the database cannot tell which is which. -->
 
-SQLi is a type of an attack in which an attacker is able to modify, delete or view the data which is to accessible to attacker. It is designed in such a way that the database is confused and cannot tell whether the attack has come from the developer or the application user
+SQL injection happens when an application builds a database query by directly joining raw user input into a SQL command string. Because of this, the database cannot tell the developer's instructions apart from the user's data, so text a user types can be executed as part of the command. As a result, an attacker can view data they are not authorised to see, modify or delete it, or bypass a login entirely.
+
+SQLi is a type of an attack in which an attacker is able to modify, delete or view the data which is not accessible to attacker. It is designed in such a way that the application builds its query by joining your input into the SQL text, so the database can't tell which part the developer wrote and which part came from the user
 
 ---
 
 ## 2. How I Find It — Methodology
-<!-- PROMPT: You've done ten labs. Reconstruct the process you actually used,
-in order. Be honest about what came from the lab title vs what you'd do blind. -->
 
 1. **Where I look:**
 a. URL path and query parameters
@@ -29,9 +25,12 @@ d. HTTP headers
 I first send a normal, controlled request and record the baseline response.
 Then I change one input at a time with a harmless variation—such as changing its type, length, value, or format—rather than immediately sending an exploit payload.
 The reason is that a baseline tells me whether a later difference is actually caused by my input rather than normal application behavior.
-3. **What tells me I'm onto something:** <!-- three distinct signals -->
-4. **How I confirm:** <!-- the test that rules out coincidence -->
-
+3. **What tells me I'm onto something:**
+   - **Errors** — a single quote triggers a database error or an HTTP 500, showing my input reached the query.
+   - **Content differences** — rows appear or disappear, or the response length changes, when my input changes the query's logic. In the blind lab this was the "Welcome back" message appearing or not.
+   - **Timing differences** — the response is delayed when I inject a time delay, which still works when the page looks the same either way.
+4. **How I confirm:**
+   I send two requests that differ only in the truth of the condition: `' AND '1'='1` (always true) and `' AND '1'='2` (always false). If the true version returns the normal page and the false version changes it — fewer results, missing content, a different length — the database is evaluating my input. Because both requests have identical syntax, the difference can't be explained by the app simply rejecting special characters.
 ---
 
 ## 3. Exploitation — The Progression
@@ -227,15 +226,23 @@ So I would **not alert simply because a request contains `UNION` or `'`**. I'd u
 ---
 
 ## 9. Interview Q&A — Two Layers
-1. What is SQL injection?
-Follow-up: “Why does parameterized SQL actually prevent it? Explain what happens between the application sending the query and the database executing it.”
+### Q: What is SQL injection?
+**A:** A vulnerability where an application builds a database query by joining raw user input into the SQL string, so the database can't tell the developer's instructions apart from the user's data. User input can then be executed as part of the command — letting an attacker read, change or delete data, or bypass a login.
 
-2. How do you exploit SQL injection when the application returns no data?
-Follow-up: “If you only get a true/false response, how can you determine an unknown value, and what pattern would you expect to see in the server logs?”
+> **↳ Follow-up: Why do parameterised queries actually prevent it?**
+> **A:** They separate structure from data. The application sends the query with placeholders first; the database parses it and fixes what is code. The user's values are sent separately afterwards and bound in as plain data, so they never pass through the SQL parser. An input like `' OR '1'='1` is just compared as a literal string — nothing is detected or blocked, because it can never become syntax.
 
-3. How would you fix SQL injection?
-Follow-up: “If the developer says, ‘We already escape quotes and have a WAF, so we're protected,’ how would you explain why that isn't a sufficient fix?”
+### Q: How do you exploit SQL injection when the application returns no data?
+**A:** With blind SQL injection. In boolean-based blind, I make the page answer a yes/no question: for example, "is the first character of the administrator's password 'a'?" The response differs depending on the answer — in my lab, a "Welcome back" message appeared only when the condition was true. I first find the password's length, then test each position character by character, automating it with Burp Intruder. If the page looks identical either way, time-based blind works instead: the "yes" answer is a deliberate delay.
 
+> **↳ Follow-up: If you only get true/false, how do you get an unknown value, and what does it look like in the logs?**
+> **A:** One question at a time — length first, then each character position, each request answering one true/false question. In server logs that is very noisy: hundreds of near-identical requests to the same endpoint, from the same session, where only the position and the test character change. It is far easier to detect than a UNION attack, which can succeed in a single request.
+
+### Q: How would you fix SQL injection?
+**A:** Parameterised queries (prepared statements) for every query that includes user input — this is the actual fix, because user data can never become SQL syntax. Then defence in depth: a least-privilege database account to limit what a successful injection can reach, and generic error messages so the database's errors don't help an attacker.
+
+> **↳ Follow-up: The developer says, "We escape quotes and have a WAF, so we're protected." Why isn't that enough?**
+> **A:** Both try to recognise dangerous input instead of making input harmless. Escaping still builds one string and relies on catching every case — different encodings, numeric fields that need no quotes at all, and database-specific quirks all slip through. A WAF matches known patterns, and attackers bypass signatures with encoding and alternate syntax; it buys detection time, not a fix. Parameterisation removes the problem structurally, so there is nothing left to bypass.
 ---
 
 ## 10. Labs Completed
