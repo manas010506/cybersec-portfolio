@@ -155,13 +155,13 @@ If the sourcetype is wrong, Splunk may parse fields incorrectly or fail to extra
 
 ---
 
-## 9. One-Line Summary (for resume/LinkedIn)
+## 8. One-Line Summary (for resume/LinkedIn)
 
 Investigated a multi-stage intrusion in Splunk by analyzing Windows logs, pivoting across Event IDs, and correlating account creation, process execution, registry, and PowerShell activity to reconstruct the attack chain.
 
 ---
 
-## 10. MITRE ATT&CK Mapping
+## 9. MITRE ATT&CK Mapping
 
 | Stage in the attack chain | Tactic | Technique |
 |---|---|---|

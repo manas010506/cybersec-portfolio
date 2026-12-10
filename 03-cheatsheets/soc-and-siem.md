@@ -47,7 +47,7 @@ SOC analysts don't just consume detections; their investigation outcomes continu
 This is one of the key differences between a mature SOC and a basic alert-monitoring operation.
 
 
-2. Triage questions — the concrete ones: expected for this user/host/time? what else did the host do nearby? has it fired before? source and destination reputation?
+## 2. Triage Questions
 
 “I usually start by understanding whether the activity is expected or unusual. I look at the user, host, and time of the event and ask whether this is normal behaviour for them.
 
@@ -60,9 +60,9 @@ Finally, I investigate the source and destination, including IP or domain reputa
 Based on all that context, I decide whether it's a false positive, a suspicious event that needs monitoring, or a genuine incident that should be escalated.”
 
 
-3. Aggregation → normalisation → correlation, with the src_ip / IpAddress / sourceIPAddress example
+## 3. Aggregation, Normalisation and Correlation
 
-1. Aggregation — Bring it together
+### Aggregation — bring it together
 
 The SIEM collects logs from:
 
@@ -70,7 +70,7 @@ Firewall + Endpoint + Cloud + Authentication + IDS → SIEM
 
 At this stage, they're simply being stored/ingested centrally.
 
-2. Normalisation — Make the fields consistent
+### Normalisation — make the fields consistent
 
 The SIEM understands that:
 
@@ -86,7 +86,7 @@ source_ip = 185.10.20.5
 
 Now queries and detection rules don't have to separately understand every vendor's naming convention.
 
-3. Correlation — Connect the events
+### Correlation — connect the events
 
 Now suppose the SIEM sees:
 
@@ -103,7 +103,7 @@ Instead of treating these as four unrelated alerts, it can recognise:
 
 That gives the analyst a much stronger signal to investigate.
 
-4. Why normalisation must precede correlation
+## 4. Why Normalisation Must Come Before Correlation
 
 “I think of it as collect, standardise, and connect.
 
@@ -116,6 +116,6 @@ This needs to happen before correlation, because correlation relies on being abl
 Once the data is normalised, correlation can connect related events across different sources and identify a larger pattern or potential incident.”
 
 
-5. What makes an alert good — actionable, low false-positive rate, tells you what to do next
+## 5. What Makes an Alert Good
 
 “A good security alert should be actionable, reliable, and provide enough context for the analyst to know what to do next. It should have a relatively low false-positive rate, because if analysts constantly receive alerts that turn out to be legitimate activity, they may eventually start ignoring them. The alert should also contain useful context such as the affected user or host, source and destination IP, timestamp, severity, and related events. Most importantly, it should explain why the activity is suspicious and what the analyst should investigate or do next, such as verifying the user, checking related activity, isolating a host, blocking an IP, or escalating the incident. So, in simple terms, a good alert tells you what happened, why it matters, and what to do next.”
