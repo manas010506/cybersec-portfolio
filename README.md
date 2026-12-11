@@ -74,7 +74,7 @@ cybersec-portfolio/
 ### CTF
 | Event | Progress | Writeups |
 |---|---|---|
-| TryHackMe Advent of Cyber 2026 | Days 1–4 | [04-ctf/advent-of-cyber-2026](./04-ctf/advent-of-cyber-2026/) |
+| TryHackMe Advent of Cyber 2026 | Days 1–10 complete | [7 writeups](./04-ctf/) (4 full, 3 short) |
 
 ---
 

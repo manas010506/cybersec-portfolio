@@ -8,14 +8,17 @@ After a phishing email ("paid December off") emptied the office at 18:00 on 30 N
 1. **Baseline the accounts.** Listed local users and Administrators group membership in Local Users and Groups. This shows what *should* exist before reading any logs.
 2. **Build a timeline from the Security log.** Filtered Event Viewer for:
    - **4720:** user account created
-   - **4624:** successful logon, focusing on **Logon Type 10** (RemoteInteractive / RDP)
+   - **4624:** successful logon, checking the **Logon Type** of each (5 = service, 10 = remote/RDP)
 
-   inside the overnight window. `[FILL: when betti_user was created and when it logged on]`
+   inside the overnight window. Three logons fell between 18:00 and 08:00:
+   - `svc_backup`: Type 5 (service), the nightly backup account
+   - `vihari`: Type 10 (remote), the IT Lead
+   - `betti_user`: Type 10 (remote), at **03:12 on 1 December**
 3. **Rule out legitimate users with business context.** Two unfamiliar names turned out to be legitimate (Employee of the Month, new intern), confirmed from the notice board and mail. Without this step I would have flagged the wrong accounts.
 4. **Contain without destroying evidence.** Disabled `betti_user` instead of deleting it, so its SID, profile and log history stay available for the investigation.
 
 ## Key lesson
-An unfamiliar account name doesn't prove anything. Two of the three unfamiliar accounts were legitimate. What separated the imposter was the **combination**: created off-hours, while the office was empty, followed by a remote logon, with no business record explaining it. Correlating logs with business context is the actual skill here.
+Neither an unfamiliar name nor an off-hours remote logon proves anything on its own. Two of the three unfamiliar accounts were legitimate, and `vihari` logged on remotely in the middle of the night just like `betti_user` did. What separated the imposter was that **no notice, email or role explained the account at all**. Logon type and timing narrowed the list; business context made the call.
 
 ## Detection & defence
 **What the attack looks like in logs**
@@ -40,7 +43,7 @@ Higher-fidelity rule: 4720 → 4732 (Administrators) → 4624 Type 10 for the sa
 
 **MITRE ATT&CK:** T1136.001 Create Account: Local Account (Persistence) · T1021.001 Remote Services: RDP · T1078 Valid Accounts
 
-**Pyramid of Pain:** The name `betti_user` is near the bottom of the pyramid; the attacker can rename it for free. The behaviour (off-hours creation → admin add → remote logon) is TTP level, and that's what to write detections for.
+**Pyramid of Pain:** The name `betti_user` is near the bottom of the pyramid; the attacker can rename it for free. The behaviour (an unexplained account logging on remotely while nobody should be working) is TTP level, and that's what to write detections for.
 
 ## SOC / cloud relevance
 - **SOC:** This is a standard persistence triage: baseline, timeline, correlate with business context, contain while preserving evidence.
