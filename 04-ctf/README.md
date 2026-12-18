@@ -6,10 +6,10 @@ Flags and room answers are deliberately left out; the method and reasoning are t
 
 ## TryHackMe Advent of Cyber 2026
 
-I complete every day of the event. Days that are blue team, log analysis, incident
-response, phishing or cloud security get a **full** writeup; days that are only partly
+I complete every day of the event. Days that are blue team, log analysis, forensics, incident
+response, phishing, AI security or cloud security get a **full** writeup; days that are only partly
 relevant get a **short** defender's-view writeup; days that cover fundamentals already
-documented elsewhere in this portfolio are completed but not written up.
+documented elsewhere in this portfolio, or are purely offensive, are completed but not written up.
 
 | Day | Challenge | Topics | Writeup |
 |---|---|---|---|
@@ -23,3 +23,10 @@ documented elsewhere in this portfolio are completed but not written up.
 | 8 | [Behind Every Door](./advent-of-cyber-2026/day-08.md) | Directory brute-forcing in web server logs | Short |
 | 9 | [Next Door Neighbour](./advent-of-cyber-2026/day-09.md) | IDOR / broken access control, behavioural detection | Short |
 | 10 | Let Myself In | SQL injection login bypass (covered in my [SQLi notes](../02-portswigger/sql-injection/)) | Completed, no writeup |
+| 11 | [Say the Magic Words](./advent-of-cyber-2026/day-11.md) | Prompt injection, LLM guardrails, output-side detection | Full |
+| 12 | Last Cookie Standing | Race conditions (offensive) | Completed, no writeup |
+| 13 | [Neighbourhood Watch](./advent-of-cyber-2026/day-13.md) | SOC alert triage, context, escalation hand-off | Full |
+| 14 | The Pickpocket | Infostealer malware awareness | Writeup in progress |
+| 15 | [Who Turned Out the Lights?](./advent-of-cyber-2026/day-15.md) | Wireshark, HTTP forensics, cleartext credentials | Full |
+| 16 | [Footprints in the Snow](./advent-of-cyber-2026/day-16.md) | Linux auth logs, SSH brute force, post-breach checks | Full |
+| 17 | [Unwrap the Evidence](./advent-of-cyber-2026/day-17.md) | Magic bytes, EXIF, embedded archives, evidence handling | Full |
