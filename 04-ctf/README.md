@@ -26,7 +26,7 @@ documented elsewhere in this portfolio, or are purely offensive, are completed b
 | 11 | [Say the Magic Words](./advent-of-cyber-2026/day-11.md) | Prompt injection, LLM guardrails, output-side detection | Full |
 | 12 | Last Cookie Standing | Race conditions (offensive) | Completed, no writeup |
 | 13 | [Neighbourhood Watch](./advent-of-cyber-2026/day-13.md) | SOC alert triage, context, escalation hand-off | Full |
-| 14 | The Pickpocket | Infostealer malware awareness | Writeup in progress |
+| 14 | [The Pickpocket](./advent-of-cyber-2026/day-14.md) | Infostealers, session cookie theft, response | Short |
 | 15 | [Who Turned Out the Lights?](./advent-of-cyber-2026/day-15.md) | Wireshark, HTTP forensics, cleartext credentials | Full |
 | 16 | [Footprints in the Snow](./advent-of-cyber-2026/day-16.md) | Linux auth logs, SSH brute force, post-breach checks | Full |
 | 17 | [Unwrap the Evidence](./advent-of-cyber-2026/day-17.md) | Magic bytes, EXIF, embedded archives, evidence handling | Full |
