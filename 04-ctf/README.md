@@ -30,3 +30,5 @@ documented elsewhere in this portfolio, or are purely offensive, are completed b
 | 15 | [Who Turned Out the Lights?](./advent-of-cyber-2026/day-15.md) | Wireshark, HTTP forensics, cleartext credentials | Full |
 | 16 | [Footprints in the Snow](./advent-of-cyber-2026/day-16.md) | Linux auth logs, SSH brute force, post-breach checks | Full |
 | 17 | [Unwrap the Evidence](./advent-of-cyber-2026/day-17.md) | Magic bytes, EXIF, embedded archives, evidence handling | Full |
+| 18 | [Homemade](./advent-of-cyber-2026/day-18.md) | Living off the land, Sysmon, PowerShell/certutil/schtasks chain | Full |
+| 19 | [Battle Plan](./advent-of-cyber-2026/day-19.md) | Authorised testing vs real attacks: deconfliction | Short |
