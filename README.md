@@ -74,7 +74,8 @@ cybersec-portfolio/
 ### CTF
 | Event | Progress | Writeups |
 |---|---|---|
-| TryHackMe Advent of Cyber 2026 | Days 1–19 complete | [15 writeups](./04-ctf/) (10 full, 5 short) |
+| TryHackMe Advent of Cyber 2026 | Days 1–22 complete | [16 writeups](./04-ctf/) (11 full, 5 short) |
+| picoGym | 1 challenge | [Packets Primer](./04-ctf/picogym/Packets-Primer.md) |
 
 ---
 

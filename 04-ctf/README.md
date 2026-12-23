@@ -32,3 +32,12 @@ documented elsewhere in this portfolio, or are purely offensive, are completed b
 | 17 | [Unwrap the Evidence](./advent-of-cyber-2026/day-17.md) | Magic bytes, EXIF, embedded archives, evidence handling | Full |
 | 18 | [Homemade](./advent-of-cyber-2026/day-18.md) | Living off the land, Sysmon, PowerShell/certutil/schtasks chain | Full |
 | 19 | [Battle Plan](./advent-of-cyber-2026/day-19.md) | Authorised testing vs real attacks: deconfliction | Short |
+| 20 | Casing the Joint | Nmap enumeration, banner grabbing, port knocking (covered in my [Nmap notes](../01-tryhackme/phase1-foundations/Nmap.md)) | Completed, no writeup |
+| 21 | Top of the Stairs | Linux privilege escalation via sudo CVE (offensive; patching is the fix) | Completed, no writeup |
+| 22 | [Booby-Trapped Invite](./advent-of-cyber-2026/day-22.md) | Indirect prompt injection, AI agent tool abuse, least privilege | Full |
+
+## picoGym
+
+| Challenge | Category | Topics |
+|---|---|---|
+| [Packets Primer](./picogym/Packets-Primer.md) | Forensics | TCP reassembly, application-layer detection limits |
